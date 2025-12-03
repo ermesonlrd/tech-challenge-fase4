@@ -25,6 +25,9 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 apt install cmake
 # uv add face-recognition
 
+# Install Yolo (pacotes grandes)
+# uv add ultralytics
+
 uv sync
 ```
 
