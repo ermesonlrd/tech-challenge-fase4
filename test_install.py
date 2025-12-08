@@ -17,9 +17,9 @@ def test_backends():
             DeepFace.extract_faces(
                 img, detector_backend=backend, enforce_detection=False
             )
-            print(f"✓ {backend} - FUNCIONANDO")
+            print(f"✓ {backend} - FUNCIONANDO ✅")
         except Exception as e:
-            print(f"✗ {backend} - ERRO: {str(e)}")
+            print(f"✗ {backend} - ERRO ❌: {str(e)}")
 
 
 def main():
