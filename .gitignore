@@ -11,3 +11,9 @@ wheels/
 
 # video files
 *.mp4
+
+# models
+*.pt
+
+# log files
+*.log

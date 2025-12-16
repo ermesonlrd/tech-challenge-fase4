@@ -50,6 +50,7 @@ uv run python main.py
 ```
 
 ## Detecção facial
+Testes de backends do DeepFace.
 
 ### Comparação de Backends - Detecção de Rostos
 
@@ -94,4 +95,11 @@ Ajuste da confiança mínima para **0.44**.
 - **Rostos Identificados:** 5012
 - **FPS:** 16.09frames/s
 - **Erros observados:** Não identificou paciente com rosto enfaixado quando estava de perfil:  01:14 a 01:18
+
+## Identificação de emoções
+Emoções identificaficadas utilizando **DeepFace.analyze**.
+
+## Detecção de Poses
+Não foi possível utilizar o mediapipe devido a um conflito de versões com o TensorFlow. Os modelos de detecção de pose do YOLO foram utilizados.
+
 
