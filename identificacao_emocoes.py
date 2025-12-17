@@ -1,6 +1,6 @@
 import cv2
 from deepface import DeepFace
-from typing import Dict
+from typing import Dict, Optional
 import numpy as np
 
 def identificar_emocao(face_roi: np.ndarray) -> Dict[str, any]:
@@ -39,7 +39,7 @@ def identificar_emocao(face_roi: np.ndarray) -> Dict[str, any]:
         }
 
 def desenhar_rosto_com_emocao(frame: np.ndarray, rosto: Dict[str, float], emocao: Dict[str, any], 
-                               width: int, height: int) -> np.ndarray:
+                               width: int, height: int, face_id: Optional[int] = None) -> np.ndarray:
     """
     Desenha o retângulo do rosto e a emoção no frame
     
@@ -49,6 +49,7 @@ def desenhar_rosto_com_emocao(frame: np.ndarray, rosto: Dict[str, float], emocao
         emocao: Dicionário com emoção e score
         width: Largura do frame
         height: Altura do frame
+        face_id: ID do rosto (opcional)
         
     Returns:
         Frame com as anotações desenhadas
@@ -87,8 +88,13 @@ def desenhar_rosto_com_emocao(frame: np.ndarray, rosto: Dict[str, float], emocao
     # Desenha retângulo
     cv2.rectangle(frame, (x, y), (x2, y2), color, 2)
     
+    # Adiciona ID da pessoa se disponível
+    texto_id = f"Pessoa_{face_id + 1}" if face_id is not None else "Face"
+    cv2.putText(frame, texto_id, (x, y - 50),
+               cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
+    
     # Adiciona texto com confiança do rosto
-    texto_face = f"Face: {rosto['confidence']:.2f}"
+    texto_face = f"Conf: {rosto['confidence']:.2f}"
     cv2.putText(frame, texto_face, (x, y - 30),
                cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     
@@ -97,4 +103,4 @@ def desenhar_rosto_com_emocao(frame: np.ndarray, rosto: Dict[str, float], emocao
     cv2.putText(frame, emocao_texto, (x, y - 10),
                cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     
-    return frame    
+    return frame

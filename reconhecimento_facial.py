@@ -6,11 +6,17 @@ from ultralytics import YOLO
 from deteccao_rostos import detectar_rostos
 from identificacao_emocoes import identificar_emocao, desenhar_rosto_com_emocao
 from deteccao_atividades import desenhar_poses, detectar_poses, detectar_acoes, desenhar_poses_com_acoes
+from face_emotion_tracker import FaceEmotionTracker, gerar_relatorio_estatisticas
+
 
 def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rostos.mp4", 
-                          backend: str = 'yolov8', minimal_confidence: float = 0.0,
+                          backend: str = 'yolov8', minimal_confidence: float = 0.5,
                           detectar_pose: bool = False, classificar_acoes: bool = False,
-                          pose_model: Optional[str] = 'yolov8n-pose.pt') -> None:
+                          identificar_rostos: bool = True, gerar_estatisticas: bool = True,
+                          pose_model: Optional[str] = 'yolov8n-pose.pt',
+                          arquivo_estatisticas: str = 'estatisticas_video.json',
+                          threshold_similarity: float = 0.4,
+                          face_model: str = 'Facenet512') -> None:
     """
     Detecta rostos e expressões emocionais em vídeo usando DeepFace
     
@@ -21,7 +27,12 @@ def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rost
         minimal_confidence: Confiança mínima para considerar uma detecção (0.0 a 1.0)
         detectar_pose: Se True, detecta poses além de rostos
         classificar_acoes: Se True, classifica ações (deitado, sentado, em pé, etc.)
+        identificar_rostos: Se True, identifica e rastreia rostos únicos
+        gerar_estatisticas: Se True, gera relatório de estatísticas
         pose_model: Modelo YOLO para detecção de pose
+        arquivo_estatisticas: Caminho do arquivo de estatísticas
+        threshold_similarity: Limiar de similaridade (0.3-0.4: rigoroso, 0.5-0.6: balanceado, 0.7+: permissivo)
+        face_model: Modelo de embedding (Facenet512, ArcFace, VGG-Face, SFace)
     """
     # Abre o vídeo
     cap = cv2.VideoCapture(video_entrada)
@@ -36,6 +47,12 @@ def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rost
         print(f"Carregando modelo de pose: {pose_model}")
         yolo_pose = YOLO(pose_model)
     
+    # Inicializa gerenciador de rostos
+    tracker = FaceEmotionTracker(
+        threshold_similarity=threshold_similarity,
+        model_name=face_model
+    ) if identificar_rostos else None
+    
     # Obtém propriedades do vídeo
     fps = int(cap.get(cv2.CAP_PROP_FPS))
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
@@ -43,10 +60,12 @@ def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rost
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     
     print(f"Vídeo: {width}x{height} @ {fps}fps, {total_frames} frames")
-    print(f"Backend: {backend} ✅")
+    print(f"Backend: {backend}")
     print(f"Confiança mínima: {minimal_confidence}")
     print(f"Detecção de pose: {'Ativada' if detectar_pose else 'Desativada'}")
-    print(f"Detecção de ações: {'Ativada' if detectar_acoes else 'Desativada'}")
+    print(f"Classificação de ações: {'Ativada' if classificar_acoes else 'Desativada'}")
+    print(f"Identificação de rostos: {'Ativada' if identificar_rostos else 'Desativada'}")
+    print(f"Geração de estatísticas: {'Ativada' if gerar_estatisticas else 'Desativada'}")
     
     # Configura o writer para salvar
     fourcc = cv2.VideoWriter_fourcc(*'mp4v')
@@ -62,6 +81,10 @@ def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rost
             if not ret:
                 break
             
+            # Inicia novo frame no tracker
+            if tracker:
+                tracker.iniciar_novo_frame()
+            
             # Detecta rostos no frame
             rostos = detectar_rostos(frame, backend, minimal_confidence)
             
@@ -76,10 +99,18 @@ def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rost
                 # Identifica a emoção
                 emocao = identificar_emocao(face_roi)
                 
-                # Desenha rosto e emoção no frame
-                frame = desenhar_rosto_com_emocao(frame, rosto, emocao, width, height)
+                # Identifica o rosto e registra emoção
+                face_id = None
+                if identificar_rostos and tracker and face_roi.size > 0:
+                    face_id = tracker.identificar_ou_registrar_rosto(face_roi)
+                    if face_id is not None:
+                        tracker.registrar_emocao(face_id, emocao['emotion'])
+                        tracker.marcar_rosto_detectado(face_id)
                 
-                faces_detectadas += 1
+                # Desenha rosto e emoção no frame apenas se for válido
+                if face_id is not None or not identificar_rostos:
+                    frame = desenhar_rosto_com_emocao(frame, rosto, emocao, width, height, face_id)
+                    faces_detectadas += 1
             
             # Detecta poses se ativado
             if detectar_pose and yolo_pose is not None:
@@ -108,6 +139,11 @@ def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rost
     print(f"Total de faces detectadas: {faces_detectadas}")
     if detectar_pose:
         print(f"Total de poses detectadas: {poses_detectadas}")
+    
+    # Gera estatísticas se ativado
+    if gerar_estatisticas and tracker:
+        stats = tracker.obter_estatisticas()
+        gerar_relatorio_estatisticas(stats, arquivo_estatisticas)
 
 
 backends: List = ["retinaface", "yolov11m", "yolov12m", "opencv"]
@@ -117,13 +153,32 @@ if __name__ == "__main__":
     VIDEO_ENTRADA = "Unlocking Facial Recognition_ Diverse Activities Analysis.mp4"
     VIDEO_SAIDA = f"video_com_rostos_{BACKEND}.mp4"
     MININAL_CONFIDENCE = 0.44
-    POSE_MODEL='yolov8l-pose.pt'  # Modelos: n, s, m, l, x
-
+    POSE_MODEL='yolov8m-pose.pt'  # Modelos: n, s, m, l, x    
+    
+    # Completo: rostos + emoções + identificação + estatísticas
+    # detectar_rostos_video(
+    #     VIDEO_ENTRADA, 
+    #     VIDEO_SAIDA,
+    #     backend=BACKEND,
+    #     detectar_pose=True,
+    #     classificar_acoes=True,
+    #     identificar_rostos=True,
+    #     gerar_estatisticas=True,
+    #     minimal_confidence=0.3,
+    #     pose_model=POSE_MODEL,
+    #     arquivo_estatisticas='estatisticas_video.json'
+    # )
     detectar_rostos_video(
         VIDEO_ENTRADA, 
-        VIDEO_SAIDA, 
-        BACKEND, 
-        MININAL_CONFIDENCE, 
-        detectar_pose=True,
-        classificar_acoes=True,
-        pose_model=POSE_MODEL)
+        VIDEO_SAIDA,
+        backend=BACKEND,
+        detectar_pose=False,
+        classificar_acoes=False,
+        identificar_rostos=True,
+        gerar_estatisticas=True,
+        minimal_confidence=MININAL_CONFIDENCE,
+        pose_model=POSE_MODEL,
+        threshold_similarity=0.6,  # Ajuste aqui: 0.3-0.4 (rigoroso), 0.5-0.6 (balanceado)
+        face_model='Facenet512',   # Opções: Facenet512, ArcFace, VGG-Face, SFace
+        arquivo_estatisticas='estatisticas_video.json'
+    )
