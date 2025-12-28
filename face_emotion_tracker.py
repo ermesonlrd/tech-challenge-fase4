@@ -22,6 +22,7 @@ class FaceEmotionTracker:
         """
         self.rostos_conhecidos = []  # Lista de embeddings dos rostos conhecidos
         self.contadores_emocoes = defaultdict(lambda: defaultdict(int))  # {face_id: {emocao: count}}
+        self.contadores_poses = defaultdict(int)  # {pose: count}
         self.threshold = threshold_similarity
         self.model_name = model_name
         self.proximo_id = 0
@@ -135,7 +136,7 @@ class FaceEmotionTracker:
         Returns:
             ID do rosto (índice) ou None se falhar ou já foi detectado no frame
         """
-        embedding = self.calcular_embedding(face_roi)        
+        embedding = self.calcular_embedding(face_roi)
         
         if embedding is None:
             return None
@@ -157,7 +158,7 @@ class FaceEmotionTracker:
                 return None  # Já foi detectado neste frame
             return melhor_match_id
         
-        # Rosto novo - adiciona à lista        
+        # Rosto novo - adiciona à lista
         self.rostos_conhecidos.append(embedding)
         face_id = self.proximo_id
         self.proximo_id += 1
@@ -173,18 +174,29 @@ class FaceEmotionTracker:
         """
         self.contadores_emocoes[face_id][emocao] += 1
     
+    def registrar_pose(self, pose: str) -> None:
+        """
+        Registra uma pose/ação detectada
+        
+        Args:
+            pose: Ação/pose detectada (Deitado, Sentado, Em Pé, etc.)
+        """
+        self.contadores_poses[pose] += 1
+    
     def obter_estatisticas(self) -> Dict:
         """
-        Obtém estatísticas completas dos rostos e emoções
+        Obtém estatísticas completas dos rostos, emoções e poses
         
         Returns:
             Dicionário com estatísticas
         """
         stats = {
             'total_rostos_unicos': len(self.rostos_conhecidos),
-            'rostos': {}
+            'rostos': {},
+            'poses': {}
         }
         
+        # Estatísticas de rostos e emoções
         for face_id, emocoes in self.contadores_emocoes.items():
             total_frames = sum(emocoes.values())
             emocao_dominante = max(emocoes.items(), key=lambda x: x[1])[0] if emocoes else 'N/A'
@@ -198,10 +210,47 @@ class FaceEmotionTracker:
                 for emocao, count in emocoes.items()
             }
             
+            # Detecta anomalia: neutral dominante com outras emoções similares
+            anomalia_detectada = False
+            if emocao_dominante == 'neutral':
+                # Pega outras emoções (não neutral)
+                outras_emocoes = [(e, d['porcentagem']) for e, d in emocoes_percentuais.items() if e != 'neutral']
+                
+                # Se tiver pelo menos 2 outras emoções
+                if len(outras_emocoes) >= 2:
+                    # Ordena por porcentagem
+                    outras_emocoes.sort(key=lambda x: x[1], reverse=True)
+                    
+                    # Verifica se as duas maiores têm diferença < 5%
+                    if len(outras_emocoes) >= 2:
+                        diferenca = abs(outras_emocoes[0][1] - outras_emocoes[1][1])
+                        if diferenca < 5.0:
+                            anomalia_detectada = True
+            
             stats['rostos'][f'Pessoa_{face_id + 1}'] = {
                 'total_frames': total_frames,
                 'emocao_dominante': emocao_dominante,
-                'emocoes': emocoes_percentuais
+                'emocoes': emocoes_percentuais,
+                'anomalia_detectada': anomalia_detectada
+            }
+        
+        # Estatísticas de poses
+        total_poses = sum(self.contadores_poses.values())
+        if total_poses > 0:
+            pose_dominante = max(self.contadores_poses.items(), key=lambda x: x[1])[0] if self.contadores_poses else 'N/A'
+            
+            poses_percentuais = {
+                pose: {
+                    'frames': count,
+                    'porcentagem': round((count / total_poses) * 100, 2)
+                }
+                for pose, count in self.contadores_poses.items()
+            }
+            
+            stats['poses'] = {
+                'total_frames': total_poses,
+                'pose_dominante': pose_dominante,
+                'distribuicao': poses_percentuais
             }
         
         return stats
@@ -227,6 +276,26 @@ def gerar_relatorio_estatisticas(stats: Dict, arquivo_saida: str = 'estatisticas
     print(f"\n📊 RESUMO GERAL:")
     print(f"   Total de pessoas únicas identificadas: {stats['total_rostos_unicos']}")
     
+    # Relatório de Poses
+    if stats.get('poses') and stats['poses'].get('total_frames', 0) > 0:
+        print(f"\n🏃 ANÁLISE DE POSES/AÇÕES:")
+        print("-"*70)
+        print(f"   Total de frames com poses detectadas: {stats['poses']['total_frames']}")
+        print(f"   Pose dominante: {stats['poses']['pose_dominante']}")
+        print(f"   Distribuição de poses:")
+        
+        # Ordena poses por quantidade de frames
+        poses_ordenadas = sorted(
+            stats['poses']['distribuicao'].items(),
+            key=lambda x: x[1]['frames'],
+            reverse=True
+        )
+        
+        for pose, info in poses_ordenadas:
+            barra = "█" * int(info['porcentagem'] / 2)
+            print(f"      - {pose:18s}: {info['frames']:4d} frames ({info['porcentagem']:5.1f}%) {barra}")
+    
+    # Relatório de Rostos
     print(f"\n👥 DETALHES POR PESSOA:")
     print("-"*70)
     
@@ -234,6 +303,12 @@ def gerar_relatorio_estatisticas(stats: Dict, arquivo_saida: str = 'estatisticas
         print(f"\n🔹 {pessoa}:")
         print(f"   • Total de frames detectados: {dados['total_frames']}")
         print(f"   • Emoção dominante: {dados['emocao_dominante']}")
+        
+        # Alerta de anomalia
+        if dados.get('anomalia_detectada', False):
+            print(f"   ⚠️  ANOMALIA DETECTADA: Emoção neutra dominante com múltiplas")
+            print(f"       emoções conflitantes em proporções similares (< 5% diferença)")
+        
         print(f"   • Distribuição de emoções:")
         
         # Ordena emoções por quantidade de frames

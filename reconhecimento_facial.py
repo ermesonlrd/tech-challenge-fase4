@@ -60,12 +60,12 @@ def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rost
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     
     print(f"Vídeo: {width}x{height} @ {fps}fps, {total_frames} frames")
-    print(f"Backend: {backend}")
+    print(f"Backend: {backend} ✅")
     print(f"Confiança mínima: {minimal_confidence}")
-    print(f"Detecção de pose: {'Ativada' if detectar_pose else 'Desativada'}")
-    print(f"Classificação de ações: {'Ativada' if classificar_acoes else 'Desativada'}")
-    print(f"Identificação de rostos: {'Ativada' if identificar_rostos else 'Desativada'}")
-    print(f"Geração de estatísticas: {'Ativada' if gerar_estatisticas else 'Desativada'}")
+    print(f"Detecção de pose: {'Ativada ✅' if detectar_pose else 'Desativada ❌'}")
+    print(f"Classificação de ações: {'Ativada ✅' if classificar_acoes else 'Desativada ❌'}")
+    print(f"Identificação de rostos: {'Ativada ✅' if identificar_rostos else 'Desativada ❌'}")
+    print(f"Geração de estatísticas: {'Ativada ✅' if gerar_estatisticas else 'Desativada ❌'}")
     
     # Configura o writer para salvar
     fourcc = cv2.VideoWriter_fourcc(*'mp4v')
@@ -113,7 +113,7 @@ def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rost
                 #     faces_detectadas += 1
                 frame = desenhar_rosto_com_emocao(frame, rosto, emocao, width, height, face_id)
                 faces_detectadas += 1
-            
+
             # Detecta poses se ativado
             if detectar_pose and yolo_pose is not None:
                 poses = detectar_poses(frame, yolo_pose, minimal_confidence)
@@ -121,6 +121,12 @@ def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rost
                 # Classifica ações se ativado
                 if classificar_acoes:
                     poses_com_acoes_list = detectar_acoes(frame, poses, minimal_confidence)
+                    
+                    # Registra poses no tracker para estatísticas
+                    if tracker and gerar_estatisticas:
+                        for pose_data in poses_com_acoes_list:
+                            tracker.registrar_pose(pose_data['acao'])
+                    
                     frame = desenhar_poses_com_acoes(frame, poses_com_acoes_list, minimal_confidence)
                 else:
                     frame = desenhar_poses(frame, poses, minimal_confidence)
