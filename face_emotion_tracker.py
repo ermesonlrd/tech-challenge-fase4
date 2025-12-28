@@ -160,7 +160,6 @@ class FaceEmotionTracker:
         # Rosto novo - adiciona à lista        
         self.rostos_conhecidos.append(embedding)
         face_id = self.proximo_id
-        print(f"\nNova pessoa detectada: {face_id}\n")
         self.proximo_id += 1
         return face_id
     

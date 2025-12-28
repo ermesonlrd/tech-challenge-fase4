@@ -108,9 +108,11 @@ def detectar_rostos_video(video_entrada: str, video_saida: str = "video_com_rost
                         tracker.marcar_rosto_detectado(face_id)
                 
                 # Desenha rosto e emoção no frame apenas se for válido
-                if face_id is not None or not identificar_rostos:
-                    frame = desenhar_rosto_com_emocao(frame, rosto, emocao, width, height, face_id)
-                    faces_detectadas += 1
+                # if face_id is not None or not identificar_rostos:
+                #     frame = desenhar_rosto_com_emocao(frame, rosto, emocao, width, height, face_id)
+                #     faces_detectadas += 1
+                frame = desenhar_rosto_com_emocao(frame, rosto, emocao, width, height, face_id)
+                faces_detectadas += 1
             
             # Detecta poses se ativado
             if detectar_pose and yolo_pose is not None:
@@ -153,32 +155,20 @@ if __name__ == "__main__":
     VIDEO_ENTRADA = "Unlocking Facial Recognition_ Diverse Activities Analysis.mp4"
     VIDEO_SAIDA = f"video_com_rostos_{BACKEND}.mp4"
     MININAL_CONFIDENCE = 0.44
-    POSE_MODEL='yolov8m-pose.pt'  # Modelos: n, s, m, l, x    
+    POSE_MODEL='yolov8m-pose.pt'  # Modelos: n, s, m, l, x
+    FACE_MODEL='Facenet512' # Opções: Facenet, Facenet512, ArcFace, VGG-Face, SFace
     
-    # Completo: rostos + emoções + identificação + estatísticas
-    # detectar_rostos_video(
-    #     VIDEO_ENTRADA, 
-    #     VIDEO_SAIDA,
-    #     backend=BACKEND,
-    #     detectar_pose=True,
-    #     classificar_acoes=True,
-    #     identificar_rostos=True,
-    #     gerar_estatisticas=True,
-    #     minimal_confidence=0.3,
-    #     pose_model=POSE_MODEL,
-    #     arquivo_estatisticas='estatisticas_video.json'
-    # )
     detectar_rostos_video(
-        VIDEO_ENTRADA, 
-        VIDEO_SAIDA,
+        video_entrada=VIDEO_ENTRADA,
+        video_saida=VIDEO_SAIDA,
         backend=BACKEND,
-        detectar_pose=False,
-        classificar_acoes=False,
+        minimal_confidence=MININAL_CONFIDENCE,
+        detectar_pose=True,
+        classificar_acoes=True,
         identificar_rostos=True,
         gerar_estatisticas=True,
-        minimal_confidence=MININAL_CONFIDENCE,
         pose_model=POSE_MODEL,
         threshold_similarity=0.6,  # Ajuste aqui: 0.3-0.4 (rigoroso), 0.5-0.6 (balanceado)
-        face_model='Facenet512',   # Opções: Facenet512, ArcFace, VGG-Face, SFace
+        face_model=FACE_MODEL,   
         arquivo_estatisticas='estatisticas_video.json'
     )

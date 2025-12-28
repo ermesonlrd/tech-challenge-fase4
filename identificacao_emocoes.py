@@ -90,17 +90,17 @@ def desenhar_rosto_com_emocao(frame: np.ndarray, rosto: Dict[str, float], emocao
     
     # Adiciona ID da pessoa se disponível
     texto_id = f"Pessoa_{face_id + 1}" if face_id is not None else "Face"
-    cv2.putText(frame, texto_id, (x, y - 50),
+    cv2.putText(frame, texto_id, (x + 10, y + 20),
                cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     
     # Adiciona texto com confiança do rosto
     texto_face = f"Conf: {rosto['confidence']:.2f}"
-    cv2.putText(frame, texto_face, (x, y - 30),
+    cv2.putText(frame, texto_face, (x + 10, y + 40),
                cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     
     # Adiciona emoção
     emocao_texto = f"{emotion_pt.get(emocao['emotion'], emocao['emotion'])}: {emocao['score']:.1f}%"
-    cv2.putText(frame, emocao_texto, (x, y - 10),
+    cv2.putText(frame, emocao_texto, (x + 10, y + 60),
                cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
     
     return frame
