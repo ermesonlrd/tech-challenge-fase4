@@ -49,6 +49,14 @@ uv run main.py
 uv run python main.py
 ```
 
+## Arquivos
+* deteccao_rostos.py - Detecta rostos em um único frame usando DeepFace.extract_faces;
+* identificacao_emocoes.py - Analisa a emoção de uma região facial e permite marcar e desenhar no frame. Utiliza DeepFace.analyze;
+* deteccao_atividades.py - Detecta poses humanas utilizando modelo YOLO da biblioteca ultralytics (yolov8m-pose.pt).Classifica ação baseada nos keypoints (Deitado, Sentado, Em Pé, Levantando Braço);
+* face_emotion_tracker.py - Rastreia rostos únicos e suas emoções/poses ao longo do vídeo. Utiliza a DeepFace.represent com um modelo de embedding (Facenet512 por padrão). Permite gerar relatório visual e JSON com todas as estatísticas.
+* main.py - Arquivo princial. Processa vídeo completo detectando rostos, emoções, poses e gerando estatísticas.
+
+
 ## Detecção facial
 Testes de backends do DeepFace.
 
@@ -97,9 +105,27 @@ Ajuste da confiança mínima para **0.44**.
 - **Erros observados:** Não identificou paciente com rosto enfaixado quando estava de perfil:  01:14 a 01:18
 
 ## Identificação de emoções
-Emoções identificaficadas utilizando **DeepFace.analyze**.
+Emoções identificaficadas utilizando **DeepFace.analyze**. Um retângulo do rosto e a emoção são desenhados no frame. As emoções consideradas foram: 
+
+```javascript
+    'angry': 'Raiva',
+        'disgust': 'Nojo',
+        'fear': 'Medo',
+        'happy': 'Feliz',
+        'sad': 'Triste',
+        'surprise': 'Surpresa',
+        'neutral': 'Neutro'
+```
+
+## Identificação de rostos
+
+O módulo face_emotion_tracker rastreia a identificação de rostos únicos utilizando um limiar de similaridade para considerar rostos como a mesma pessoa. Isso é feito utilizando a função **DeepFace.represent** com um Modelo de embedding. Nem todos os rostos são identificados.
 
 ## Detecção de Poses
-Não foi possível utilizar o mediapipe devido a um conflito de versões com o TensorFlow. Os modelos de detecção de pose do YOLO foram utilizados.
+Não foi possível utilizar o mediapipe devido a um conflito de versões com o TensorFlow. Os modelos de detecção de pose do YOLO foram utilizados. As ações são classificadas baseadas nos keypoints (Deitado, Sentado, Em Pé, Levantando Braço). As poses também são rastreadas e registradas para geração do relatório.
 
+## Identificação de anomalias
+A identificação das anomalias é realizada no momento da geração do relatório (obter_estatisticas) com critérios definidos.
 
+## Geração de relatório
+Gerado automaticamente ao final da execução do módulo main.
