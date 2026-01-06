@@ -1,0 +1,145 @@
+uv run main.py
+Carregando modelo de pose: yolov8m-pose.pt
+FaceEmotionTracker inicializado:
+  - Modelo: Facenet512
+  - Threshold: 0.6
+Vídeo: 1280x720 @ 30fps, 3326 frames
+Backend: yolov11m ✅
+Confiança mínima: 0.44
+Detecção de pose: Ativada ✅
+Classificação de ações: Ativada ✅
+Identificação de rostos: Ativada ✅
+Geração de estatísticas: Ativada ✅
+Processando vídeo:   0%|                                                                                                                                                              | 0/3326 [00:00<?, ?frames/s]WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1767580126.616048   49786 gpu_device.cc:2020] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 1836 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1650, pci bus id: 0000:0b:00.0, compute capability: 7.5
+Processando vídeo: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 3326/3326 [13:05<00:00,  4.23frames/s]
+
+✓ Concluído! Vídeo salvo: video_com_rostos_yolov11m.mp4
+Total de faces detectadas: 5143
+Total de poses detectadas: 6438
+
+======================================================================
+RELATÓRIO DE ANÁLISE DE VÍDEO
+======================================================================
+
+📊 RESUMO GERAL:
+   Total de pessoas únicas identificadas: 10
+
+🏃 ANÁLISE DE POSES/AÇÕES:
+----------------------------------------------------------------------
+   Total de frames com poses detectadas: 6438
+   Pose dominante: Indeterminado
+   Distribuição de poses:
+      - Indeterminado     : 5463 frames ( 84.9%) ██████████████████████████████████████████
+      - Sentado           :  641 frames ( 10.0%) ████
+      - Deitado           :  219 frames (  3.4%) █
+      - Levantando Braco  :  115 frames (  1.8%) 
+
+👥 DETALHES POR PESSOA:
+----------------------------------------------------------------------
+
+🔹 Pessoa_1:
+   • Total de frames detectados: 525
+   • Emoção dominante: sad
+   • Distribuição de emoções:
+      - sad            :  210 frames ( 40.0%) ████████████████████
+      - happy          :   98 frames ( 18.7%) █████████
+      - neutral        :   85 frames ( 16.2%) ████████
+      - fear           :   71 frames ( 13.5%) ██████
+      - angry          :   58 frames ( 11.1%) █████
+      - surprise       :    3 frames (  0.6%) 
+
+🔹 Pessoa_2:
+   • Total de frames detectados: 126
+   • Emoção dominante: sad
+   • Distribuição de emoções:
+      - sad            :   88 frames ( 69.8%) ██████████████████████████████████
+      - fear           :   27 frames ( 21.4%) ██████████
+      - neutral        :    8 frames (  6.3%) ███
+      - happy          :    2 frames (  1.6%) 
+      - surprise       :    1 frames (  0.8%) 
+
+🔹 Pessoa_3:
+   • Total de frames detectados: 246
+   • Emoção dominante: happy
+   • Distribuição de emoções:
+      - happy          :  212 frames ( 86.2%) ███████████████████████████████████████████
+      - sad            :   17 frames (  6.9%) ███
+      - neutral        :   15 frames (  6.1%) ███
+      - fear           :    1 frames (  0.4%) 
+      - surprise       :    1 frames (  0.4%) 
+
+🔹 Pessoa_4:
+   • Total de frames detectados: 153
+   • Emoção dominante: neutral
+   ⚠️  ANOMALIA DETECTADA: Emoção neutra dominante com múltiplas
+       emoções conflitantes em proporções similares (< 5% diferença)
+   • Distribuição de emoções:
+      - neutral        :   61 frames ( 39.9%) ███████████████████
+      - sad            :   30 frames ( 19.6%) █████████
+      - fear           :   27 frames ( 17.6%) ████████
+      - angry          :   21 frames ( 13.7%) ██████
+      - happy          :   14 frames (  9.2%) ████
+
+🔹 Pessoa_5:
+   • Total de frames detectados: 15
+   • Emoção dominante: happy
+   • Distribuição de emoções:
+      - happy          :    6 frames ( 40.0%) ████████████████████
+      - sad            :    4 frames ( 26.7%) █████████████
+      - neutral        :    2 frames ( 13.3%) ██████
+      - fear           :    2 frames ( 13.3%) ██████
+      - surprise       :    1 frames (  6.7%) ███
+
+🔹 Pessoa_6:
+   • Total de frames detectados: 181
+   • Emoção dominante: happy
+   • Distribuição de emoções:
+      - happy          :  167 frames ( 92.3%) ██████████████████████████████████████████████
+      - neutral        :    9 frames (  5.0%) ██
+      - angry          :    4 frames (  2.2%) █
+      - sad            :    1 frames (  0.6%) 
+
+🔹 Pessoa_7:
+   • Total de frames detectados: 358
+   • Emoção dominante: happy
+   • Distribuição de emoções:
+      - happy          :  157 frames ( 43.9%) █████████████████████
+      - surprise       :  155 frames ( 43.3%) █████████████████████
+      - neutral        :   20 frames (  5.6%) ██
+      - fear           :   19 frames (  5.3%) ██
+      - sad            :    6 frames (  1.7%) 
+      - angry          :    1 frames (  0.3%) 
+
+🔹 Pessoa_8:
+   • Total de frames detectados: 382
+   • Emoção dominante: neutral
+   ⚠️  ANOMALIA DETECTADA: Emoção neutra dominante com múltiplas
+       emoções conflitantes em proporções similares (< 5% diferença)
+   • Distribuição de emoções:
+      - neutral        :  154 frames ( 40.3%) ████████████████████
+      - sad            :   89 frames ( 23.3%) ███████████
+      - fear           :   84 frames ( 22.0%) ██████████
+      - happy          :   37 frames (  9.7%) ████
+      - angry          :   11 frames (  2.9%) █
+      - surprise       :    7 frames (  1.8%) 
+
+🔹 Pessoa_9:
+   • Total de frames detectados: 157
+   • Emoção dominante: sad
+   • Distribuição de emoções:
+      - sad            :   71 frames ( 45.2%) ██████████████████████
+      - angry          :   47 frames ( 29.9%) ██████████████
+      - fear           :   36 frames ( 22.9%) ███████████
+      - neutral        :    2 frames (  1.3%) 
+      - happy          :    1 frames (  0.6%) 
+
+🔹 Pessoa_10:
+   • Total de frames detectados: 6
+   • Emoção dominante: sad
+   • Distribuição de emoções:
+      - sad            :    6 frames (100.0%) ██████████████████████████████████████████████████
+
+======================================================================
+📄 Relatório completo salvo em: estatisticas_video.json
+======================================================================

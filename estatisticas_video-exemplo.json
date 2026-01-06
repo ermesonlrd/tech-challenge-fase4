@@ -1,0 +1,289 @@
+{
+  "total_rostos_unicos": 10,
+  "rostos": {
+    "Pessoa_1": {
+      "total_frames": 525,
+      "emocao_dominante": "sad",
+      "emocoes": {
+        "sad": {
+          "frames": 210,
+          "porcentagem": 40.0
+        },
+        "angry": {
+          "frames": 58,
+          "porcentagem": 11.05
+        },
+        "fear": {
+          "frames": 71,
+          "porcentagem": 13.52
+        },
+        "neutral": {
+          "frames": 85,
+          "porcentagem": 16.19
+        },
+        "surprise": {
+          "frames": 3,
+          "porcentagem": 0.57
+        },
+        "happy": {
+          "frames": 98,
+          "porcentagem": 18.67
+        }
+      },
+      "anomalia_detectada": false
+    },
+    "Pessoa_2": {
+      "total_frames": 126,
+      "emocao_dominante": "sad",
+      "emocoes": {
+        "sad": {
+          "frames": 88,
+          "porcentagem": 69.84
+        },
+        "fear": {
+          "frames": 27,
+          "porcentagem": 21.43
+        },
+        "neutral": {
+          "frames": 8,
+          "porcentagem": 6.35
+        },
+        "happy": {
+          "frames": 2,
+          "porcentagem": 1.59
+        },
+        "surprise": {
+          "frames": 1,
+          "porcentagem": 0.79
+        }
+      },
+      "anomalia_detectada": false
+    },
+    "Pessoa_3": {
+      "total_frames": 246,
+      "emocao_dominante": "happy",
+      "emocoes": {
+        "neutral": {
+          "frames": 15,
+          "porcentagem": 6.1
+        },
+        "sad": {
+          "frames": 17,
+          "porcentagem": 6.91
+        },
+        "happy": {
+          "frames": 212,
+          "porcentagem": 86.18
+        },
+        "fear": {
+          "frames": 1,
+          "porcentagem": 0.41
+        },
+        "surprise": {
+          "frames": 1,
+          "porcentagem": 0.41
+        }
+      },
+      "anomalia_detectada": false
+    },
+    "Pessoa_4": {
+      "total_frames": 153,
+      "emocao_dominante": "neutral",
+      "emocoes": {
+        "sad": {
+          "frames": 30,
+          "porcentagem": 19.61
+        },
+        "neutral": {
+          "frames": 61,
+          "porcentagem": 39.87
+        },
+        "happy": {
+          "frames": 14,
+          "porcentagem": 9.15
+        },
+        "angry": {
+          "frames": 21,
+          "porcentagem": 13.73
+        },
+        "fear": {
+          "frames": 27,
+          "porcentagem": 17.65
+        }
+      },
+      "anomalia_detectada": true
+    },
+    "Pessoa_5": {
+      "total_frames": 15,
+      "emocao_dominante": "happy",
+      "emocoes": {
+        "sad": {
+          "frames": 4,
+          "porcentagem": 26.67
+        },
+        "neutral": {
+          "frames": 2,
+          "porcentagem": 13.33
+        },
+        "surprise": {
+          "frames": 1,
+          "porcentagem": 6.67
+        },
+        "happy": {
+          "frames": 6,
+          "porcentagem": 40.0
+        },
+        "fear": {
+          "frames": 2,
+          "porcentagem": 13.33
+        }
+      },
+      "anomalia_detectada": false
+    },
+    "Pessoa_6": {
+      "total_frames": 181,
+      "emocao_dominante": "happy",
+      "emocoes": {
+        "happy": {
+          "frames": 167,
+          "porcentagem": 92.27
+        },
+        "angry": {
+          "frames": 4,
+          "porcentagem": 2.21
+        },
+        "neutral": {
+          "frames": 9,
+          "porcentagem": 4.97
+        },
+        "sad": {
+          "frames": 1,
+          "porcentagem": 0.55
+        }
+      },
+      "anomalia_detectada": false
+    },
+    "Pessoa_7": {
+      "total_frames": 358,
+      "emocao_dominante": "happy",
+      "emocoes": {
+        "surprise": {
+          "frames": 155,
+          "porcentagem": 43.3
+        },
+        "happy": {
+          "frames": 157,
+          "porcentagem": 43.85
+        },
+        "neutral": {
+          "frames": 20,
+          "porcentagem": 5.59
+        },
+        "fear": {
+          "frames": 19,
+          "porcentagem": 5.31
+        },
+        "sad": {
+          "frames": 6,
+          "porcentagem": 1.68
+        },
+        "angry": {
+          "frames": 1,
+          "porcentagem": 0.28
+        }
+      },
+      "anomalia_detectada": false
+    },
+    "Pessoa_8": {
+      "total_frames": 382,
+      "emocao_dominante": "neutral",
+      "emocoes": {
+        "fear": {
+          "frames": 84,
+          "porcentagem": 21.99
+        },
+        "neutral": {
+          "frames": 154,
+          "porcentagem": 40.31
+        },
+        "happy": {
+          "frames": 37,
+          "porcentagem": 9.69
+        },
+        "angry": {
+          "frames": 11,
+          "porcentagem": 2.88
+        },
+        "sad": {
+          "frames": 89,
+          "porcentagem": 23.3
+        },
+        "surprise": {
+          "frames": 7,
+          "porcentagem": 1.83
+        }
+      },
+      "anomalia_detectada": true
+    },
+    "Pessoa_9": {
+      "total_frames": 157,
+      "emocao_dominante": "sad",
+      "emocoes": {
+        "sad": {
+          "frames": 71,
+          "porcentagem": 45.22
+        },
+        "fear": {
+          "frames": 36,
+          "porcentagem": 22.93
+        },
+        "angry": {
+          "frames": 47,
+          "porcentagem": 29.94
+        },
+        "neutral": {
+          "frames": 2,
+          "porcentagem": 1.27
+        },
+        "happy": {
+          "frames": 1,
+          "porcentagem": 0.64
+        }
+      },
+      "anomalia_detectada": false
+    },
+    "Pessoa_10": {
+      "total_frames": 6,
+      "emocao_dominante": "sad",
+      "emocoes": {
+        "sad": {
+          "frames": 6,
+          "porcentagem": 100.0
+        }
+      },
+      "anomalia_detectada": false
+    }
+  },
+  "poses": {
+    "total_frames": 6438,
+    "pose_dominante": "Indeterminado",
+    "distribuicao": {
+      "Indeterminado": {
+        "frames": 5463,
+        "porcentagem": 84.86
+      },
+      "Levantando Braco": {
+        "frames": 115,
+        "porcentagem": 1.79
+      },
+      "Deitado": {
+        "frames": 219,
+        "porcentagem": 3.4
+      },
+      "Sentado": {
+        "frames": 641,
+        "porcentagem": 9.96
+      }
+    }
+  }
+}
